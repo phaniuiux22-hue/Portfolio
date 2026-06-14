@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.6%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.6%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 9.8%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.6%;
+    --radius: 0.5rem;
+    --primary-500: 59 130 246;
+    --primary-600: 37 99 235;
+    --secondary-400: 34 211 238;
+  }
+
+  html.dark {
+    --background: 17 7 31;
+    --foreground: 226 232 240;
+    --card: 30 15 50;
+    --card-foreground: 226 232 240;
+    --popover: 30 15 50;
+    --popover-foreground: 226 232 240;
+    --muted: 51 35 75;
+    --muted-foreground: 148 163 184;
+    --accent: 0 200 255;
+    --accent-foreground: 17 7 31;
+    --destructive: 239 68 68;
+    --destructive-foreground: 17 7 31;
+    --border: 51 35 75;
+    --input: 30 15 50;
+    --ring: 226 232 240;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: linear-gradient(135deg, #11071F 0%, #1a0a2e 50%, #11071F 100%);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.dark body {
+    background: linear-gradient(135deg, #11071F 0%, #1a0a2e 50%, #11071F 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary-400;
+  }
+
+  .blur-glass {
+    @apply backdrop-blur-md bg-white/5 border border-accent/20;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-glow hover:border-accent/50;
+  }
+
+  .button-base {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 inline-flex items-center justify-center;
+  }
+
+  .button-primary {
+    @apply button-base bg-[#00C8FF] text-background hover:bg-[#00C8FF]/80 shadow-lg hover:shadow-xl hover:shadow-[#00C8FF]/50;
+  }
+
+  .button-secondary {
+    @apply button-base border-2 border-[#00C8FF] text-[#00C8FF] hover:bg-[#00C8FF]/10 transition-all;
+  }
+
+  .button-ghost {
+    @apply button-base text-[#00C8FF] hover:bg-[#00C8FF]/10;
+  }
+
+  section {
+    @apply py-3;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white mb-4 text-center;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-center bg-gradient-to-r from-primary-500 via-secondary-400 to-accent bg-clip-text text-transparent;
+  }
+
+  .neon-glow {
+    @apply shadow-lg shadow-accent/50;
+  }
+
+  .neon-border {
+    @apply transition-all;
+  }
+
+  /* Remove default borders from common elements */
+  input,
+  textarea,
+  select {
+    @apply !border-0;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary-500));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary-600));
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary-500 text-white dark:bg-primary-600;
+}
+
+::-moz-selection {
+  @apply bg-primary-500 text-white dark:bg-primary-600;
+}
